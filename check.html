@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка связи</title>
+<body style="font:20px sans-serif;padding:16px"><h2>Проверка связи</h2><p>Подождите 15 секунд и сделайте снимок экрана.</p><div id="o"></div>
+<script>
+['wss://broker.emqx.io:8084/mqtt','wss://broker-cn.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'].forEach(u=>{
+ const d=document.createElement('p');document.getElementById('o').append(d);
+ const show=t=>d.textContent=new URL(u).hostname+': '+t;show('проверяю…');
+ let done=false,w;const end=t=>{if(!done){done=true;show(t);try{w.close()}catch(e){}}};
+ try{w=new WebSocket(u,'mqtt');w.onopen=()=>end('✅ работает');w.onerror=()=>end('❌ нет');setTimeout(()=>end('❌ нет (долго)'),15000)}catch(e){end('❌ нет')}
+});
+</script></body></html>
